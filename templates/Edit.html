@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+background-color: lightblue;
+font-family: Arial;
+}
+
+h1{
+color: brown;
+text-align: center;
+}
+
+table{
+width:80%;
+margin:auto;
+border-collapse: collapse;
+background:white;
+}
+
+th,td{
+border:1px solid black;
+padding:10px;
+text-align:center;
+}
+
+button{
+padding:5px 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1> Edit Contact</h1>
+
+<center>
+<form method="POST">
+
+<input type="text" name="first_name" value="{{contact.first_name}}" class="form-control mb-2">
+
+<input type="text" name="last_name" value="{{contact.last_name}}" class="form-control mb-2">
+
+<input type="text" name="address" value="{{contact.address}}" class="form-control mb-2">
+
+<input type="email" name="email" value="{{contact.email}}" class="form-control mb-2">
+
+<input type="text" name="phone" value="{{contact.phone}}" class="form-control mb-2">
+
+<button class="btn btn-success">Update</button>
+
+</form>
+
+</div>
+</center>
+
+
+
+
+</style>
+<body>
+    
+</body>
+</html>

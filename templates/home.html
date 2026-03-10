@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Management Application</title>
+
+<style>
+
+body{
+background-color: lightblue;
+font-family: Arial;
+}
+
+h1{
+color: brown;
+text-align: center;
+}
+
+table{
+width:80%;
+margin:auto;
+border-collapse: collapse;
+background:white;
+}
+
+th,td{
+border:1px solid black;
+padding:10px;
+text-align:center;
+}
+
+button{
+padding:5px 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Contact Management Application</h1>
+
+<center>
+<a href="/add">
+<button>Add Contact</button>
+</a>
+
+
+<form method="POST">
+
+First Name:
+<input type="text" name="first_name">
+
+Last Name:
+<input type="text" name="last_name">
+
+Address:
+<input type="text" name="address">
+
+Email:
+<input type="email" name="email">
+
+Phone:
+<input type="text" name="phone">
+
+<button type="submit">Save</button>
+
+</form>
+
+<br>
+
+<table>
+
+<tr>
+<th>First Name</th>
+<th>Last Name</th>
+<th>Address</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Actions</th>
+</tr>
+
+{% for contact in contacts %}
+
+<tr>
+
+<td>{{contact.first_name}}</td>
+<td>{{contact.last_name}}</td>
+<td>{{contact.address}}</td>
+<td>{{contact.email}}</td>
+<td>{{contact.phone}}</td>
+
+<td>
+<a href="/edit/{{contact.id}}">
+<button>Edit</button>
+</a>
+
+<form method="POST" action="/delete/{{contact.id}}" style="display:inline;">
+<button type="submit">Delete</button>
+</form>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+</center>
+</body>
+</html>
